@@ -1,0 +1,6 @@
+# Atomic Git Push Rules
+
+- **Split changes into logical commits:** Never dump unrelated changes into one commit or blindly run `git add .` / `git add -A` across mixed work. Whenever committing or pushing, follow the `atomic-git-push` skill to group related files (and split unrelated hunks inside a file when needed) into logical, self-contained commits, then run a single `git push` as its own separate final command.
+- **Commit message style:** Use plain lowercase only, concise, human-written, and to the point (typically 3 to 10 words, at most 72 characters). Never use conventional prefixes (`feat:`, `fix:`, `chore:`, `docs:`, etc.), uppercase letters, trailing periods, AI filler (`comprehensive`, `enhance`, `streamline`, `robust`, `various updates`), or `Co-Authored-By` / AI attribution trailers.
+- **Never push silently:** Never run `git push` without explicit user confirmation in the current request/turn.
+- **Ask when changes remain unpushed:** After completing any task that modified files in a git repository with a remote, if uncommitted changes or unpushed commits remain, end your reply by briefly asking whether the user wants you to commit (part-by-part) and push the changes. Do not ask after read-only turns or if the user already opted out of pushing.
