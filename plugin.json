@@ -1,0 +1,13 @@
+{
+  "name": "atomic-git-push",
+  "displayName": "Atomic Git Push",
+  "version": "1.0.0",
+  "description": "Splits changes into logical atomic commits with concise lowercase human-written messages, guards git push, and asks before leaving changes unpushed.",
+  "repository": "https://github.com/muaazl/atomic-git-push",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Commit my current changes part-by-part and push",
+    "Split my working tree into atomic commits",
+    "Check for uncommitted or unpushed changes"
+  ]
+}
