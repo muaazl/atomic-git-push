@@ -65,6 +65,8 @@ then push once at the end after confirmation.
    - Never use bulk `git add .` / `git add -A` or `git commit -a` across mixed
      unrelated areas.
    - Never chain `git commit` and `git push` in one command.
+   - Keep read-only checks (`git status`, `git diff`, `git log`) inside the sandbox.
+   - On Windows, if the sandbox blocks `.git/index.lock` writes, run `git add` / `git commit` with `BypassSandbox: true`.
 
 7. **Verify and push once**
    - Check `git status --short` and `git log --oneline @{u}..HEAD` (or local
@@ -73,6 +75,10 @@ then push once at the end after confirmation.
      `git push -u origin <branch>` if setting upstream for the first time).
    - Never pass `--force`, `--force-with-lease`, or `--no-verify`. If push is
      rejected or fails, stop and report the exact output.
+   - Always run `git push` directly with `BypassSandbox: true` as its own separate
+     final command (do not waste an initial sandboxed attempt that is blocked
+     from network and credential-helper access), while keeping read-only git
+     inspection commands sandboxed.
 
 8. **Summarize clearly**
    - List each commit created (`<short-sha> <message> (<N> files)`) and the
